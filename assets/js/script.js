@@ -92,6 +92,7 @@ function parseNumero(valor) {
   }
   return parseFloat(valor);
 }
+
 function calcularBTU() {
 
   let nomeInput = document.getElementById("nomeAmbiente");
@@ -262,6 +263,117 @@ function calcularBTU() {
   dataProjeto = new Date().toLocaleDateString("pt-BR");
 
   return true;
+}
+
+function calcularMemorial() {
+
+  let pessoasExtra = pessoas > 1 ? pessoas - 1 : 0;
+
+  // BTU temporário
+  let btuMemorial =
+    (area * 600) +
+    (pessoasExtra * 600) +
+    (eletronicos * 600) +
+    (portas * 400);
+
+  // DETALHES
+  detalheArea = area * 600;
+  detalhePessoas = pessoasExtra * 600;
+  detalheEletronicos = eletronicos * 600;
+  detalhePortas = portas * 400;
+
+  qtdPessoas = pessoasExtra;
+  qtdEletronicos = eletronicos;
+  qtdPortas = portas;
+
+
+  // JANELAS
+  detalheJanelas = 0;
+  qtdJanelas = 0;
+  calculoJanela = "Sem janela";
+
+  if (tipoJanela && janelas > 0) {
+
+    qtdJanelas = janelas;
+
+    let textoJanela = "";
+
+    if (tipoJanela === "1") {
+      textoJanela = janelas === 1
+        ? "pequena x 400 BTU/Unidade"
+        : "pequenas x 400 BTU/Unidade";
+
+      detalheJanelas = janelas * 400;
+    }
+
+    if (tipoJanela === "2") {
+      textoJanela = janelas === 1
+        ? "média x 800 BTU/Unidade"
+        : "médias x 800 BTU/Unidade";
+
+      detalheJanelas = janelas * 800;
+    }
+
+    if (tipoJanela === "3") {
+      textoJanela = janelas === 1
+        ? "grande x 1200 BTU/Unidade"
+        : "grandes x 1200 BTU/Unidade";
+
+      detalheJanelas = janelas * 1200;
+    }
+
+    btuMemorial += detalheJanelas;
+
+    calculoJanela = `${qtdJanelas} ${textoJanela}`;
+  }
+
+
+  // PAREDES
+  detalheParedes = paredes * 800;
+
+  btuMemorial += detalheParedes;
+
+
+  // INSOLAÇÃO
+  detalheSol = 0;
+  calculoSol = "Sem insolação";
+
+  if (paredes > 0 && sol) {
+
+    if (sol === "1") {
+
+      calculoSol = "Sol o dia todo + 10%";
+
+      detalheSol = btuMemorial * 0.10;
+
+      btuMemorial += detalheSol;
+    }
+
+    if (sol === "2") {
+
+      calculoSol = "Meio período + 5%";
+
+      detalheSol = btuMemorial * 0.05;
+
+      btuMemorial += detalheSol;
+    }
+  }
+
+
+  // FORRO
+  detalheForro = 0;
+  calculoForro = "Forrado";
+
+  if (forro === "1") {
+
+    calculoForro = "Sem forro + 800 BTUs";
+
+    detalheForro = 800;
+
+    btuMemorial += detalheForro;
+  }
+
+  return Math.ceil(btuMemorial);
 }
 
 function salvarProjeto() {
@@ -794,6 +906,8 @@ function verItem(index) {
   document.getElementById("forro").value = forro;
 
   travarFormulario(true);
+
+  calcularMemorial();
 
   let btuTotal = item.btu;
 
