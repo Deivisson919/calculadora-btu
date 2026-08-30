@@ -118,7 +118,6 @@ function calcularBTU() {
    forro = document.getElementById("forro").value;
    tipoPorta = document.getElementById("tipoPorta").value;
    frequenciaPorta = document.getElementById("frequenciaPorta").value;
-   console.log("valor frequência:", JSON.stringify(frequenciaPorta));
 
   // 🔴 VALIDAÇÕES
   let inputLargura = document.getElementById("largura");
@@ -185,16 +184,8 @@ function calcularBTU() {
 detalhePortas = 0;
 calculoPortas = "Sem portas";
 
-console.log("PORTAS:", portas);
-console.log("TIPO:", tipoPorta);
-console.log("FREQUÊNCIA:", frequenciaPorta);
-
-
   let btuPorta = 0; 
   let fatorFrequencia = 1;
-
-  console.log("CHEGOU AQUI");
-
 
 if (portas > 0 && tipoPorta && frequenciaPorta) {
 
@@ -215,9 +206,6 @@ if (portas > 0 && tipoPorta && frequenciaPorta) {
     btuPorta = 1500;
   }
 
-  console.log("BTU BASE:", btuPorta);
-
-
   // frequencia abertura
   if (frequenciaPorta === "baixa"){
       fatorFrequencia = 1;
@@ -231,10 +219,7 @@ if (portas > 0 && tipoPorta && frequenciaPorta) {
     fatorFrequencia = 1.5;
   }
 
-  console.log("FATOR FREQUÊNCIA:", fatorFrequencia);
-
   detalhePortas = portas * btuPorta * fatorFrequencia;
-  console.log("DETALHE PORTAS:", detalhePortas);
   calculoPortas = `${portas} portas(s)`;
 
 }
@@ -904,14 +889,10 @@ function verItem(index) {
   let historico = JSON.parse(localStorage.getItem("historicoBTU")) || [];
   let item = historico[index];
   resultadoFinal = item.btu;
-  console.log(item);
 
-  console.log("item.btu =", item.btu);
-  console.log("item['btu'] =", item["btu"]);
   
   resultadoFinal = item.btu;
   
-  console.log("resultadoFinal =", resultadoFinal);
   
   dataProjeto = item.data;
   if (!item) {
@@ -936,6 +917,8 @@ function verItem(index) {
   tipoJanela = item.tipoJanela || "";
   sol = item.sol || "";
   forro = item.forro || "";
+  tipoPorta = item.tipoPorta || "";
+  frequenciaPorta = item.frequenciaPorta || "";
 
   distribuicaoSelecionada =
     item.tipoDistribuicao || "";
@@ -952,6 +935,8 @@ function verItem(index) {
   document.getElementById("pessoas").value = pessoas;
   document.getElementById("eletronicos").value = eletronicos;
   document.getElementById("portas").value = portas;
+  document.getElementById("frequenciaPorta").value = frequenciaPorta;
+  document.getElementById("tipoPorta").value = tipoPorta;
   document.getElementById("janelas").value = janelas;
   document.getElementById("paredes").value = paredes;
 
@@ -973,13 +958,6 @@ function verItem(index) {
 
   rec = recomendacaoFinal(btuTotal);
 
-  console.log("resultadoFinal:", resultadoFinal);
-  console.log("rec:", rec);
-  console.log("sistemaProjeto:", sistemaProjeto);
-  console.log("projeto:", projeto);
-  console.log("resultadoDistribuicao:", resultadoDistribuicao);
-  console.log("nomeCliente:", nomeCliente);
-
   montarPDF();
 
   window.scrollTo({
@@ -991,7 +969,7 @@ function verItem(index) {
 
 function travarFormulario(travar) {
   let campos = document.querySelectorAll(
-    "#nomeAmbiente, #largura, #comprimento, #pessoas, #eletronicos, #portas, #janelas, #paredes, #janela, #sol, #forro"
+    "#nomeAmbiente, #largura, #comprimento, #pessoas, #eletronicos, #portas, #janelas, #paredes, #janela, #sol, #forro, #tipoPorta, #frequenciaPorta"
   );
 
   campos.forEach(campo => {
